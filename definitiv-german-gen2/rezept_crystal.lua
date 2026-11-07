@@ -2379,7 +2379,7 @@ return {
     ["~1aece79a0007"] = { "k", { { "a", 1 }, { "r", 56, 30060, 1, 0, 0 } }, { "%s" } },
     ["~1e630eaf0009"] = { "k", { { "a", 1 }, { "r", 36, 24116, 1, 0, 0 } }, { "%s" } },
     ["~1f88b1800007"] = { "k", { { "r", 5, 22010, 1, 0, 0, { ["{PLAYER}"] = { 1 } } } }, { "%s" } },
-    ["~d16b6e040009"] = { "k", { { "r", 1, 24316, 1, 0, 0 }, { "l", " " }, { "a", 1 } }, { "%s" } },
+    ["~d16b6e040009"] = { "k", { { "r", 1, 24316, 1, 0, 0 }, { "p", 9 }, { "a", 1 } }, { "%s" } },   -- Name an fester Spalte (decoord 10, 2 im Kasten)
     ["~719cdbe20007"] = { "k", { { "a", 1 }, { "l", " " }, { "r", 36, 18593, 1, 0, 0 } }, { "%d" } },
     ["~09b704db003e"] = { "r", 19, 25559, 1, 0, 0 },
     ["~ad4f13e0004e"] = { "r", 19, 25613, 1, 0, 0 },
@@ -2562,7 +2562,7 @@ return {
     ["~2ff1a8390014"] = { "r", 4, 26480, 1, 0, 0 },
     ["~30016659000b"] = { "t", "_RodBiteText" },
     ["~300db4390008"] = { "r", 57, 17486, 1, 0, 0 },
-    ["~3016c1990006"] = { "r", 47, 16901, 1, 0, 0 },
+    ["~3016c1990006"] = { "r", 36, 18948, 1, 0, 0 },   -- „SONNTAG“ der Wochentagsliste (day_of_week.asm)
     ["~306b2e7d002d"] = { "t", "_NameRaterWhatNameText" },
     ["~307c4b5c0033"] = { "t", "_LeftWithDayCareLadyText" },
     ["~30a405ff0012"] = { "k", { { "t", "IgnoredOrdersText", -1, {  }, { ["{STRBUF}"] = { 1 } } } }, { "%s" } },
@@ -3139,7 +3139,6 @@ return {
     ["~c268597b0005"] = { "k", { { "t", "_PnP_Text4", -1, {  }, { ["{STRBUF}"] = { 1, 2 } } } }, { "%s", "%s" } },
     ["~c330e1010019"] = { "r", 31, 26833, 7, 0, 0 },
     ["~c3662d19000c"] = { "k", { { "t", "FlinchedText", -1, {  }, { ["{USER}"] = { 1 } } } }, { "%s" } },
-    ["~c3da8a05001a"] = { "k", { { "t", "_WhitedOutText", 0, {  }, {  } } }, {  } },
     ["~c41b8461000e"] = { "k", { { "a", 1 }, { "t", "_BattleGlowingText", -1, {  }, {  } } }, { "%s" } },
     ["~c4d5c33d000f"] = { "t", "_RocketRadioText6", 1 },
     ["~c540d9be000f"] = { "r", 4, 26495, 1, 0, 0 },
@@ -3208,7 +3207,7 @@ return {
     ["~d3a61bd4000f"] = { "k", { { "t", "TurnedAwayText", -1, {  }, { ["{STRBUF}"] = { 1 } } } }, { "%s" } },
     ["~d3a899350019"] = { "t", "_PokegearPressButtonText" },
     ["~d3aab6a80006"] = { "t", "_OPT_WeirdText", 1 },
-    ["~d3f3f65f0018"] = { "t", "_PlayerFoundItemText" },
+    ["~d3f3f65f0018"] = { "t", "_FoundItemText" },   -- Item-Ball „… findet / X!“ (HiddenItems.lua TEXT_FOUND_ITEM)
     ["~d4268ab00005"] = { "r", 16, 20441, 1, 0, 0 },
     ["~d4c515830004"] = { "r", 36, 19314, 1, 0, 0 },
     ["~d4d70ad2000e"] = { "r", 4, 26466, 1, 0, 0 },
@@ -7512,6 +7511,19 @@ return {
     box_gross = { 4, 0x5DE5 }, brief_gross = { 4, 0x61CB }, brief_klein = { 4, 0x623D } },
   -- Geschlechtswahl (init_gender.asm): MenuHeader der DE-ROM (Flags, menu_coords y1 x1 y2 x2) – breiter für MÄDCHEN
   geschlecht = { 18, 0x4D56 },
+  -- Wochentagswahl (SetDayOfWeek): hlcoord/ld b/ld c des Kastens, hlcoord des oberen Pfeils (+10) und des Wochentags
+  -- (+20)
+  wochentag = { 36, 0x494A, karte = 0xC4A0 },
+  -- Pfeile der Uhr- und Wochentagswahl (TimeSetUpArrowGFX, TimeSetDownArrowGFX direkt dahinter)
+  uhrpfeile = { 0x12, 0x4830 },
+  -- Uhrzeit: „AM“ und „PM“ (PrintHoursMins .String_AM/.String_PM)
+  ampm = { 0x77, 0x5702 },
+  -- Titelbild: Hintergrund um hSCY = 8 Pixel nach oben gerollt (_TitleScreen)
+  titel_hoch = 8,
+  -- Teamliste beim Abgeben: Geschlecht (PlacePartyMonGender .male/.female/.unknown)
+  teamgeschlecht = { 0x14, 0x42E2 },
+  -- DVs der Trainer-Pokémon je Klasse (TrainerClassDVs, GetTrainerDVs)
+  trainer_dvs = { 0x09, 0x70E1, anzahl = 67 },
   -- Karten-Flip, Münzfenster (CardFlip_PrintCoinBalance): hlcoord/ld b/ld c des Kastens, dann hlcoord der
   -- Beschriftung (+10) und der Zahl (+19); der DE-Kasten ist breiter („MÜNZEN“)
   muenzen = { 56, 0x449C, karte = 0xC4A0 },
@@ -7531,8 +7543,6 @@ return {
   briefsymbol = { gfx = { 4, 0x5EE2 }, pal = { 2, 0x7681 } },
   -- Spielautomat: MenuHeader von Slots_AskBet (Flags, menu_coords y1 x1 y2 x2, Zeiger, Vorgabe, Flags, 3 Einträge)
   einsatz = { 0x24, 0x70F5 },
-  -- Startmenü: Beschreibung der letzten Zeile (start_menu.asm .ExitDesc)
-  startmenue_ende = { 4, 0x67A9 },
   -- Pokédex-Suche: OBJ (3×3 Kacheln ab Bank $10, Zeilen im Abstand $100), OBJ-Palette 0, Lage auf dem Schirm
   suchbild = { gfx = { 0x10, 0x56A2 }, pal = { 2, 0x7681 }, x = 64, y = 72 },
   -- Pokédex-Optionen: Pfeil beim Öffnen auf der ersten Zeile

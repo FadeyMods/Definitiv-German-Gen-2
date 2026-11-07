@@ -2095,7 +2095,7 @@ return {
     ["~1aece79a0007"] = { "k", { { "a", 1 }, { "r", 56, 30053, 1, 0, 0 } }, { "%s" } },
     ["~1e630eaf0009"] = { "k", { { "a", 1 }, { "r", 36, 23989, 1, 0, 0 } }, { "%s" } },
     ["~1f88b1800007"] = { "k", { { "r", 5, 22758, 1, 0, 0, { ["{PLAYER}"] = { 1 } } } }, { "%s" } },
-    ["~d16b6e040009"] = { "k", { { "r", 1, 24351, 1, 0, 0 }, { "l", " " }, { "a", 1 } }, { "%s" } },
+    ["~d16b6e040009"] = { "k", { { "r", 1, 24351, 1, 0, 0 }, { "p", 9 }, { "a", 1 } }, { "%s" } },   -- Name an fester Spalte (decoord 10, 2 im Kasten)
     ["~719cdbe20007"] = { "k", { { "a", 1 }, { "l", " " }, { "r", 36, 18539, 1, 0, 0 } }, { "%d" } },
     ["~09b704db003e"] = { "r", 20, 20835, 1, 0, 0 },
     ["~ad4f13e0004e"] = { "r", 20, 20889, 1, 0, 0 },
@@ -2824,7 +2824,6 @@ return {
     ["~c268597b0005"] = { "k", { { "t", "_PnP_Text4", -1, {  }, { ["{STRBUF}"] = { 1, 2 } } } }, { "%s", "%s" } },
     ["~c330e1010019"] = { "r", 70, 25942, 7, 0, 0 },
     ["~c3662d19000c"] = { "k", { { "t", "FlinchedText", -1, {  }, { ["{USER}"] = { 1 } } } }, { "%s" } },
-    ["~c3da8a05001a"] = { "k", { { "t", "_WhitedOutText", 0, {  }, {  } } }, {  } },
     ["~c41b8461000e"] = { "k", { { "a", 1 }, { "t", "_BattleGlowingText", -1, {  }, {  } } }, { "%s" } },
     ["~c4d5c33d000f"] = { "t", "_RocketRadioText6", 1 },
     ["~c540d9be000f"] = { "r", 4, 27436, 1, 0, 0 },
@@ -2891,7 +2890,7 @@ return {
     ["~d3a61bd4000f"] = { "k", { { "t", "TurnedAwayText", -1, {  }, { ["{STRBUF}"] = { 1 } } } }, { "%s" } },
     ["~d3a899350019"] = { "t", "_PokegearPressButtonText" },
     ["~d3aab6a80006"] = { "t", "_OPT_WeirdText", 1 },
-    ["~d3f3f65f0018"] = { "t", "_PlayerFoundItemText" },
+    ["~d3f3f65f0018"] = { "t", "_FoundItemText" },   -- Item-Ball „… findet / X!“ (HiddenItems.lua TEXT_FOUND_ITEM)
     ["~d4268ab00005"] = { "r", 16, 20444, 1, 0, 0 },
     ["~d4c515830004"] = { "r", 36, 19265, 1, 0, 0 },
     ["~d4d70ad2000e"] = { "r", 4, 27407, 1, 0, 0 },
@@ -6246,6 +6245,17 @@ return {
   -- Uhr-Kasten im Hauptmenü (main_menu.asm MainMenu_PrintCurrentTimeAndDay): DE-Code mit hlcoord/ld b/ld c des
   -- Kastens und decoord von Wochentag und Uhrzeit; Kachelkarte ab $C3A0 (der Port zeichnet die Kristall-Lage)
   uhr = { kasten = { 1, 0x5B4E }, tag = { 1, 0x5B7B }, zeit = { 1, 0x5B81 }, karte = 0xC3A0 },
+  -- Pfeile der Uhr- und Wochentagswahl (TimeSetUpArrowGFX, TimeSetDownArrowGFX direkt dahinter)
+  uhrpfeile = { 0x24, 0x48CF },
+  -- Uhrzeit: „AM“ und „PM“ (PrintHoursMins .String_AM/.String_PM)
+  ampm = { 0x70, 0x4968 },
+  -- Wochentagswahl (SetDayOfWeek): hlcoord/ld b/ld c des Kastens, hlcoord des oberen Pfeils (+10) und des Wochentags
+  -- (+20)
+  wochentag = { 0x24, 0x4914, karte = 0xC3A0 },
+  -- Teamliste beim Abgeben: Geschlecht (PlacePartyMonGender .male/.female/.unknown)
+  teamgeschlecht = { 0x14, 0x42E0 },
+  -- DVs der Trainer-Pokémon je Klasse (TrainerClassDVs, GetTrainerDVs)
+  trainer_dvs = { 0x09, 0x7296, anzahl = 66 },
   -- Karten-Flip, Münzfenster (CardFlip_PrintCoinBalance): hlcoord/ld b/ld c des Kastens, dann hlcoord der
   -- Beschriftung (+10) und der Zahl (+19); der DE-Kasten ist breiter („MÜNZEN“)
   muenzen = { 56, 0x449B, karte = 0xC3A0 },
@@ -6267,8 +6277,6 @@ return {
   briefsymbol = { gfx = { 4, 0x62A1 }, pal = { 2, 0x7AC6 } },
   -- Spielautomat: MenuHeader von Slots_AskBet (Flags, menu_coords y1 x1 y2 x2, Zeiger, Vorgabe, Flags, 3 Einträge)
   einsatz = { 0x24, 0x704C },
-  -- Startmenü: Beschreibung der letzten Zeile (start_menu.asm .ExitDesc)
-  startmenue_ende = { 4, 0x6B58 },
   -- Pokédex-Suche: OBJ (3×3 Kacheln ab Bank $10, Zeilen im Abstand $100), OBJ-Palette 0, Lage auf dem Schirm
   suchbild = { gfx = { 0x10, 0x56A8 }, pal = { 2, 0x7AC6 }, x = 64, y = 72 },
   -- Pokédex-Optionen: Pfeil beim Öffnen auf der ersten Zeile

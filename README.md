@@ -15,7 +15,11 @@ die englische ROM die deutsche.
   mit Ä, Ö, Ü, ä, ö, ü und ß, angeordnet wie im Original
 - **Grafiken** – Titelbild, Beutel, PokéCom, Trainerpass, Pokédex, Diplom, Intro, Icognito-Szenen, Schilder,
   Kristall: Geheimgabe
-- **Anordnung** – Menüs, Kästen und Spalten sitzen wie in der deutschen ROM
+- **Anordnung** – Menüs, Kästen und Spalten sitzen wie in der deutschen ROM; Kristall: Anmeldung und
+  Level-Auswahl im Duellturm wie im Original
+- **Figuren an Kästen** – Figuren unter einem Text- oder Menükasten verschwinden ganz, Figuren direkt daneben
+  liegen über dem Rahmen, und am Bildrand angeschnittene Figuren werden ausgeblendet, solange ein Kasten steht
+- **Takt** – Textkästen, Drehungen, Blenden und Gefühlsblasen in Skriptszenen so lange wie in der deutschen ROM
 - **Zusätze von gen1recomp** – Optionen, Mod-Verwaltung und Link-Meldungen auf Deutsch
 
 Der Mod enthält **keine Texte oder Grafiken der Spiele**, nur Code und „Rezepte“ (Positionen in der ROM). Beim
@@ -43,8 +47,19 @@ ersten Start liest er deine deutsche ROM und legt das Ergebnis im Mod-Cache ab; 
 
 Ist noch der ältere Mod `deutsch-gen2` installiert, bitte entfernen – der Launcher meldet sonst einen Konflikt.
 
-Die Mod-Verwaltung erreichst du im Spiel über **OPTION → MODS** (nach EXTRAS) oder im Launcher unter **MODS**.
-Das START-Menü hat wie im Original keine Zeile MODS.
+Die Mod-Verwaltung erreichst du im Spiel über **MODS** im START-Menü oder im Launcher unter **MODS**.
+
+## Intro beim Start
+
+Beim Spielstart zeigt der Mod ein kurzes Intro der Edition: Das Modul wird eingesteckt, das Gerät geht an, dann
+kommt das Start-Logo. Das Intro endet im ersten Bild des Spiels.
+
+- **Überspringen:** jede Taste, jeder Controller-Knopf, ein Mausklick oder ein Tippen. Der Druck erreicht das Spiel
+  nicht.
+- **Abschalten:** unter **MODS** beim Mod unter **OPTIONEN..**: `INTRO ZEIGEN` schaltet das Intro ab, `INTRO-TON`
+  nur seinen Ton.
+- Die Lautstärke folgt der Effekt-Lautstärke des Spiels, die Spielmusik pausiert so lange. Fehlt ein Video oder
+  lässt es sich nicht abspielen, startet das Spiel ganz normal.
 
 ## Online
 
@@ -60,12 +75,25 @@ Sie kommen von gen1recomp selbst und lassen sich im Mod nicht sauber beheben:
 - Der Launcher bleibt englisch.
 - Der Abspann ist der von gen1recomp (dessen Mitwirkende statt des Original-Teams); der Mod übersetzt die
   Überschriften.
-- Was gen1recomp zusätzlich hat (Optionen wie EXTRAS und STEUERUNG, Mod-Verwaltung, Online-Bereich), gibt es
-  im Original nicht; der Mod übersetzt es im Stil der deutschen Spiele.
+- Was gen1recomp zusätzlich hat (SPIEL BEENDEN im Hauptmenü; im START-Menü OPTION mit den Optionsseiten von
+  gen1recomp, MODS und BEENDEN mit Rückfrage; Mod-Verwaltung, Online-Bereich), gibt es im Original nicht; der Mod
+  lässt es wie in gen1recomp und übersetzt es im Stil der deutschen Spiele.
 - Ruhmeshalle: die Spielerseite (Name, ID, Spielzeit) steht nur einen Augenblick, Prof. Eichs Bewertung fehlt.
 - Texte nach dem Benutzen eines Items im Team-Menü (z. B. Vitamine) zeigt gen1recomp ohne Seitenwechsel auf
   zwei Zeilen.
-- Im Kampf fehlt bei Pokémon mit weniger als vier Attacken der Strich für die leeren Plätze.
+- Kristall, Duellturm: das kurze Kachelflackern der ROM beim Öffnen der Level-Auswahl fehlt.
+- Drucker und Linkkabel: gen1recomp druckt in eine Bilddatei und verbindet über seinen Online-Bereich.
+
+## Danke an
+
+Für das Intro:
+
+- **3D-Grundformen** (Sketchfab, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); verwendet wird nur die
+  Form, Farben und Aufdrucke sind eigene): memoov, ddn.design und Wikiti (Game Boy Color), yassineCGI (Game Boy
+  Advance), Stoinercraft und Zillious (Game Boy), c4m5ron (Game-Boy-Module), thegraphicsgeek (GBA-Modul)
+- **Licht:** Poly Haven (CC0)
+- **Geräusche:** einige Aufnahmen von Kenney (www.kenney.nl, CC0). Die Musik und alle übrigen Klänge sind selbst
+  komponiert.
 
 Was sich in einer Version geändert hat, steht im jeweiligen
 [Release](https://github.com/FadeyMods/Definitiv-German-Gen-2/releases).

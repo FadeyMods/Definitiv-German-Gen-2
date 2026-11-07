@@ -1,7 +1,7 @@
 {
   "id": "definitiv-german-gen2",
   "name": "Definitiv German Gen 2",
-  "version": "1.0.4",
+  "version": "1.0.5",
   "api": 2,
   "entry": "main.lua",
   "profile": "content",
@@ -55,5 +55,5 @@
     "deutsch-gen2",
     "definitiv-german"
   ],
-  "description": "Macht Gold, Silber und Kristall komplett deutsch - Texte, Namen, Schrift und Grafiken werden beim Start aus DEINER deutschen ROM gelesen, genau wie sie dort stehen. Der Mod selbst enthält keine ROM-Inhalte."
+  "description": "Macht Gold, Silber und Kristall komplett deutsch - Texte, Namen, Schrift und Grafiken werden beim Start aus DEINER deutschen ROM gelesen, genau wie sie dort stehen. Der Mod selbst enthält keine ROM-Inhalte. Beim Start zeigt ein kurzes Intro die Edition (unter MODS abschaltbar)."
 }
